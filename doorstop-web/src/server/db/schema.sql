@@ -39,7 +39,7 @@ CREATE TABLE IF NOT EXISTS baseline_links (
 );
 
 -- Full-text search index (rebuilt on demand)
-CREATE VIRTUAL TABLE IF NOT EXISTS items_fts USING fts5(
+CREATE VIRTUAL TABLE IF NOT EXISTS items_fts USING fts4(
     uid,
     prefix,
     header,
