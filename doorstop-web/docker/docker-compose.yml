@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  doorstop-web:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./requirements-repo:/data/requirements   # Mount your Git repo here
+      - app-data:/app/data                        # SQLite database
+    environment:
+      - REPO_PATH=/data/requirements
+      - SECRET_KEY=change-me-in-production-use-a-long-random-string
+      - NODE_ENV=production
+      - LOG_LEVEL=info
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  app-data:

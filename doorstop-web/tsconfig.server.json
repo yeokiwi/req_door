@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "allowImportingTsExtensions": false,
+    "noEmit": false,
+    "outDir": "dist/server",
+    "target": "ES2022",
+    "lib": ["ES2022"]
+  },
+  "include": ["src/server"],
+  "exclude": ["src/client", "node_modules", "dist"]
+}
