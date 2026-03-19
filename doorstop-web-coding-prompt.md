@@ -1,4 +1,4 @@
-# Coding Prompt: Doorstop Web — A Node.js Requirements Management Web Application
+#  Doorstop Web — A Node.js Requirements Management Web Application
 
 ## Project Summary
 
